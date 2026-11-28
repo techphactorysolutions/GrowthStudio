@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f0"><title>Growth Studio · Instagram</title><link rel="stylesheet" href="app.css"><script defer src="app.js"></script></head>
-<body><header><div class="brand"><span class="mark" aria-hidden="true">↗</span>Growth Studio</div><nav aria-label="Workspace"><button class="nav active" data-tab="studio" aria-current="page">Studio</button><button class="nav" data-tab="results">Results</button><button class="nav" data-tab="setup">Setup</button></nav><button id="identity" class="identity" data-tab="setup">Offline studio</button></header>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">↗</span>Growth Studio</div><nav aria-label="Workspace"><button class="nav active" data-tab="studio" aria-current="page">Studio</button><button class="nav" data-tab="autopilot">Autopilot</button><button class="nav" data-tab="results">Results</button><button class="nav" data-tab="setup">Setup</button></nav><button id="identity" class="identity" data-tab="setup">Offline studio</button></header>
 <main>
 <section id="studio" class="pane"><div class="title"><h1>Post studio</h1><p>Draft a post for your account and choose how to share it.</p></div>
 <div class="grid"><article class="sheet"><div class="section-heading"><h2 id="composer-title">New post</h2><button class="plain" id="reset">Clear editor</button></div>
@@ -16,10 +16,37 @@
 <aside><article class="idea-box"><div class="section-heading"><h2>First experiments</h2></div>
 <div class="focus-line"><span id="focus-label">Personal / everyday life</span><button class="textbutton" id="change-focus">Change focus</button></div><div id="ideas"></div></article>
 <article class="sheet queue"><div class="section-heading"><h2>Post queue</h2><span class="count" id="queue-count">0</span></div><div id="queue"></div></article></aside></div></section>
+<section id="autopilot" class="pane" hidden>
+<div class="title"><h1>Autopilot</h1><p>Set a posting rhythm for your account. The studio writes each post and tracks what happens.</p></div>
+<div class="pilot-status"><div><strong id="pilot-mode">Off</strong><p id="pilot-status"></p></div><button id="pilot-pause" hidden>Pause autopilot</button></div>
+<div class="grid"><article class="sheet"><h2>Content plan</h2>
+<fieldset id="pilot-fields"><div class="pair"><label>Frequency<select id="pilot-hours"><option value="24">Every day</option><option value="12">Every 12 hours</option><option value="48">Every two days</option><option value="72">Every three days</option><option value="168">Every week</option></select></label><label>Goal<select id="pilot-goal"><option value="followers">Gain followers</option><option value="likes">Earn likes</option></select></label></div>
+<label>Topics to rotate<textarea id="pilot-topics" maxlength="2400" rows="3" placeholder="Coffee experiments&#10;Everyday tech&#10;Trail photography"></textarea></label><p class="hint">One topic per line. Leave blank to use your account focus from Setup.</p>
+<label class="check"><input id="pilot-cards" type="checkbox" checked> Generate posts when the media bank is empty</label>
+<label>Generated format<select id="pilot-format"><option value="photo">Photo cards</option><option value="reel">Animated text Reels</option><option value="mix">Alternate photos and Reels</option></select></label>
+<p class="hint">Ollama writes the text and Pillow renders it. Animated Reels also use FFmpeg. Add a media host below for live publishing of generated files.</p>
+<details><summary>Optional replies to incoming comments</summary><label>Questions and approved answers<textarea id="pilot-faq" maxlength="5000" rows="3" placeholder="What camera do you use? | Add your actual answer here."></textarea></label><p class="hint">One question | answer per line. In live mode the bot checks for matching questions on your five latest posts. It sends up to five public replies per day. Grant instagram_business_manage_comments in Meta to enable this.</p></details>
+<div class="action"><button class="accent" id="pilot-start-draft">Start automatic drafts</button><button class="dark" id="pilot-start-live">Start live publishing</button></div>
+<p id="pilot-start-help" class="hint"></p></fieldset></article>
+<aside><article class="sheet"><h2>Media bank</h2><p class="hint">Import original files from this computer or add hosted links. Each item is used once, in order.</p>
+<label>Format<select id="asset-kind"><option>Photo</option><option>Reel</option></select></label>
+<label>Choose a file<input id="asset-file" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif"></label>
+<p class="hint" id="import-help">Up to 64 MiB. Photos are saved as JPEGs. Drafts stay local. Scheduling or live publishing sends a copy to your media host.</p>
+<label>Or use a direct HTTPS link<input id="asset-url" type="url" placeholder="https://…"></label>
+<label>What does it show?<textarea id="asset-brief" maxlength="1200" rows="2"></textarea></label><div class="action"><button id="pilot-add">Add to bank</button></div><div id="asset-list"></div></article>
+<article class="sheet"><details><summary>Media hosting for local files and generated posts</summary><p class="hint">Copy the environment URL from your Cloudinary API Keys page. Keep it on this computer.</p><label>Cloudinary environment URL<input id="pilot-host" type="password" autocomplete="off" placeholder="cloudinary://…"></label><div class="action"><button id="pilot-host-save">Save media host</button></div><p class="hint" id="pilot-host-status"></p></details></article></aside></div>
+<div class="grid pilot-history"><article class="sheet"><h2>Autopilot posts</h2><div id="pilot-posts"></div></article><article class="sheet"><h2>Activity</h2><div id="pilot-events"></div></article></div>
+</section>
 <section id="results" class="pane" hidden><div class="title"><h1>Post results</h1><p>See what brings people to the account and what makes them engage.</p></div><div class="stats"><div><span>Followers</span><strong id="followers">—</strong></div><div><span>Net follower change</span><strong id="delta">—</strong><small id="baseline"></small></div><div><span id="post-count-label">Posts logged</span><strong id="tracked">0</strong></div></div>
+<article class="sheet opening-tests"><h2>Caption opening tests</h2><p class="hint">Autopilot compares question-first and statement-first captions using counts recorded 48–72 hours after posting.</p>
+<div class="trial-filters"><label>Source<select id="trial-source"><option value="manual">Manual log</option><option value="api">Instagram insights</option></select></label>
+<label>Format<select id="trial-kind"><option>Photo</option><option>Reel</option></select></label>
+<label>Goal<select id="trial-goal"><option value="likes">Earn likes</option><option value="followers">Gain followers</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Caption opening</th><th>Assigned</th><th>Measured</th><th id="trial-unit">Median likes</th></tr></thead><tbody id="trial-rows"></tbody></table></div>
+<p class="hint" id="trial-summary"></p></article>
 <article class="sheet" id="manual-results"><h2>Manual results</h2>
 <div id="follower-entry"><label>Current account follower count<input id="manual-followers" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter the total shown on your profile"></label><button id="log-followers">Save follower count</button></div>
-<div id="likes-entry" hidden><label>Post<select id="manual-post"></select></label><label>Current likes on this post<input id="manual-likes" type="number" min="0" step="1" inputmode="numeric"></label><button id="log-likes">Save like count</button></div>
+<div id="likes-entry" hidden><label>Post<select id="manual-post"></select></label><label>Current likes on this post<input id="manual-likes" type="number" min="0" step="1" inputmode="numeric"></label><button id="log-likes">Save like count</button><p id="manual-window" class="hint" hidden></p></div>
 <p class="hint" id="manual-summary"></p></article>
 <article class="sheet" id="api-results"><div class="section-heading"><h2>Compare posts</h2><button id="sync">Sync insights</button></div>
 <div class="pair"><label>Format<select id="filter"><option value="FEED">Feed posts</option><option value="REELS">Reels</option></select></label><label>Rank per 1,000 reached<select id="metric"></select></label></div>

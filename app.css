@@ -4,3 +4,15 @@
 #focus-label{overflow-wrap:anywhere}.focus-line button{flex-shrink:0}
 .queueitem button+button{margin-left:8px}#manual-results:not([hidden])+#api-results{margin-top:18px}
 #manual-results button{margin-top:8px}#manual-help{margin-top:12px}
+
+#pilot-fields{border:0;padding:0;margin:0;min-width:0}
+.pilot-status{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-radius:14px;background:var(--ink);color:white;margin:0 0 20px}
+.pilot-status strong{color:var(--green);font-size:1.1rem}.pilot-status p{margin-top:4px;line-height:1.45}
+.check{display:flex;align-items:flex-start;gap:9px}.check input{width:17px;height:17px;margin:2px 0}
+details{margin-top:16px}summary{cursor:pointer;font-weight:630}details .hint{margin:11px 0}.sheet>details{margin-top:0}
+.pilot-history{margin-top:22px}.pilot-history a{display:inline-block;margin-top:6px;font-size:.85rem}
+@media(max-width:420px){.nav{padding:9px 6px}.pilot-status{align-items:flex-start;flex-direction:column}}
+
+.opening-tests{margin-bottom:18px}.trial-filters{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opening-tests th:first-child,.opening-tests td:first-child{min-width:105px}
+@media(max-width:540px){.trial-filters{grid-template-columns:1fr 1fr}.trial-filters label:first-child{grid-column:1/-1}}
